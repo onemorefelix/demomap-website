@@ -6,50 +6,43 @@
   <title>PEI farm maps compared</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, sans-serif; color: #222; background: #fafaf7; line-height: 1.5; }
-    header { padding: 24px 16px; background: #2f5d3a; color: #fff; }
-    .wrap { max-width: 1500px; margin: 0 auto; }
-    header h1 { margin: 0; font-size: 1.6rem; }
-    header p { margin: 4px 0 0; opacity: .9; }
-    main { padding: 24px 16px; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: system-ui, sans-serif; color: #222; background: #fafaf7; line-height: 1.4; }
 
-    /* Side by side on wide screens, one under the other on phones */
-    .maps { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    @media (max-width: 900px) { .maps { grid-template-columns: 1fr; } }
+    /* One map per screen: the text takes what it needs, the map fills the rest.
+       Side margins stay free of the map so the page can still be scrolled there. */
+    section { height: 100vh; height: 100dvh; min-height: 520px; padding: 16px 5vw 20px; display: flex; flex-direction: column; }
+    .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin-bottom: 12px; }
+    h1 { margin: 0; font-size: 1.5rem; }
+    .count { font-size: 1.5rem; font-weight: 700; color: #2f5d3a; }
+    .note { flex: 1 1 300px; margin: 0; color: #555; }
+    .jump { color: #2f5d3a; font-weight: 600; }
+    iframe { flex: 1; min-height: 0; width: 100%; border: 0; border-radius: 12px; display: block; }
 
-    h2 { margin: 0; font-size: 1.2rem; }
-    .count { margin: 0; font-size: 2.4rem; font-weight: 700; line-height: 1.2; color: #2f5d3a; }
-    .note { margin: 0 0 12px; color: #555; font-size: .95rem; min-height: 3em; }
-    iframe { border: 0; border-radius: 12px; display: block; width: 100%; height: 70vh; min-height: 420px; }
     footer { padding: 24px 16px; text-align: center; color: #666; font-size: .875rem; }
     footer a { color: #2f5d3a; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <h1>One island, two farm maps</h1>
-      <p>The same live map: first with the farms from the printed directory, then with everything we list on PEI.</p>
+  <section id="directory">
+    <div class="head">
+      <h1>2026 Farm Fresh Directory</h1>
+      <span class="count">72 places</span>
+      <p class="note">The places from the province's printed brochure, searchable and with directions.</p>
+      <a class="jump" href="#all">See all 153 places ↓</a>
     </div>
-  </header>
+    <iframe src="https://www.mylocalfarmmap.com/embed/pei-fresh-directory-2026" title="Farms from the 2026 Farm Fresh Directory" allow="geolocation"></iframe>
+  </section>
 
-  <main class="wrap">
-    <div class="maps">
-      <section>
-        <h2>2026 Farm Fresh Directory</h2>
-        <p class="count">72 places</p>
-        <p class="note">The places from the province's printed brochure, searchable and with directions.</p>
-        <iframe src="https://www.mylocalfarmmap.com/embed/pei-fresh-directory-2026" title="Farms from the 2026 Farm Fresh Directory" allow="geolocation"></iframe>
-      </section>
-
-      <section>
-        <h2>My Local Farm Map</h2>
-        <p class="count">153 places</p>
-        <p class="note">All of those, plus 81 more: Christmas tree farms, roadside potato stands, honey producers and others.</p>
-        <iframe src="https://www.mylocalfarmmap.com/embed/demo-test" title="All PEI farms on My Local Farm Map" allow="geolocation"></iframe>
-      </section>
+  <section id="all">
+    <div class="head">
+      <h1>My Local Farm Map</h1>
+      <span class="count">153 places</span>
+      <p class="note">All of those, plus 81 more: Christmas tree farms, roadside potato stands, honey producers and others.</p>
+      <a class="jump" href="#directory">Back to the directory ↑</a>
     </div>
-  </main>
+    <iframe src="https://www.mylocalfarmmap.com/embed/demo-test" title="All PEI farms on My Local Farm Map" allow="geolocation"></iframe>
+  </section>
 
   <footer>
     <p>Demo page, not affiliated with the Government of Prince Edward Island. Counts as of December 3, 2026.<br>
