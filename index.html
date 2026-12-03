@@ -3,77 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Demo Partner Site</title>
+  <title>PEI farm maps compared</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, sans-serif; color: #222; background: #fafaf7; }
+    body { margin: 0; font-family: system-ui, sans-serif; color: #222; background: #fafaf7; line-height: 1.5; }
     header { padding: 24px 16px; background: #2f5d3a; color: #fff; }
-    header h1 { margin: 0; font-size: 1.5rem; }
-    main { max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
-    section { margin: 40px 0; }
-    h2 { margin: 0 0 4px; font-size: 1.2rem; }
-    .note { margin: 0 0 12px; color: #666; font-size: .9rem; }
-    code { background: #eee; padding: 1px 4px; border-radius: 4px; }
-    iframe { border: 0; border-radius: 12px; display: block; }
+    .wrap { max-width: 1500px; margin: 0 auto; }
+    header h1 { margin: 0; font-size: 1.6rem; }
+    header p { margin: 4px 0 0; opacity: .9; }
+    main { padding: 24px 16px; }
 
-    /* 2: sidebar layout — small map next to text */
-    .with-sidebar { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
-    .with-sidebar .text { flex: 1 1 300px; }
-    .with-sidebar .map { flex: 0 0 340px; max-width: 100%; height: 300px; }
+    /* Side by side on wide screens, one under the other on phones */
+    .maps { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media (max-width: 900px) { .maps { grid-template-columns: 1fr; } }
 
-    /* 4: a block that has its own size; the iframe fills it with 100% */
-    .sized-block { height: 50vh; min-height: 320px; border: 2px dashed #2f5d3a; border-radius: 14px; padding: 6px; }
-
-    /* 5: full-screen section */
-    .fullscreen { height: 100vh; }
+    h2 { margin: 0; font-size: 1.2rem; }
+    .count { margin: 0; font-size: 2.4rem; font-weight: 700; line-height: 1.2; color: #2f5d3a; }
+    .note { margin: 0 0 12px; color: #555; font-size: .95rem; min-height: 3em; }
+    iframe { border: 0; border-radius: 12px; display: block; width: 100%; height: 70vh; min-height: 420px; }
+    footer { padding: 24px 16px; text-align: center; color: #666; font-size: .875rem; }
+    footer a { color: #2f5d3a; }
   </style>
 </head>
 <body>
   <header>
-    <h1>Demo Partner Site</h1>
+    <div class="wrap">
+      <h1>One island, two farm maps</h1>
+      <p>The same live map: first with the farms from the printed directory, then with everything we list on PEI.</p>
+    </div>
   </header>
-  <main>
-    <p>Test page for the My Local Farm Map partner widget: the same map in blocks of different sizes.</p>
 
-    <section>
-      <h2>1. Default snippet</h2>
-      <p class="note">Exactly the code from the admin: <code>width="100%" height="600"</code>.</p>
-      <iframe src="https://www.mylocalfarmmap.com/embed/demo-test" title="Demo test — farm map" width="100%" height="600" style="border:0;border-radius:12px" loading="lazy" allow="geolocation"></iframe>
-    </section>
+  <main class="wrap">
+    <div class="maps">
+      <section>
+        <h2>2026 Farm Fresh Directory</h2>
+        <p class="count">72 places</p>
+        <p class="note">The places from the province's printed brochure, searchable and with directions.</p>
+        <iframe src="https://www.mylocalfarmmap.com/embed/pei-fresh-directory-2026" title="Farms from the 2026 Farm Fresh Directory" allow="geolocation"></iframe>
+      </section>
 
-    <section>
-      <h2>2. Small map in a sidebar</h2>
-      <div class="with-sidebar">
-        <div class="text">
-          <p class="note">340 × 300 px next to text — a typical "find our farms" widget on an event page.</p>
-          <p>Some partner text about the event. Visit the farms on the map, buy local, say hi to the farmers.</p>
-        </div>
-        <iframe class="map" src="https://www.mylocalfarmmap.com/embed/demo-test" title="Demo test — farm map (small)" width="100%" height="100%" loading="lazy" allow="geolocation"></iframe>
-      </div>
-    </section>
-
-    <section>
-      <h2>3. Short strip</h2>
-      <p class="note">Full width, only 350 px tall.</p>
-      <iframe src="https://www.mylocalfarmmap.com/embed/demo-test" title="Demo test — farm map (strip)" width="100%" height="350" loading="lazy" allow="geolocation"></iframe>
-    </section>
-
-    <section>
-      <h2>4. Fills a block that has its own size</h2>
-      <p class="note">The dashed block is 50% of the screen height; the iframe has <code>width="100%" height="100%"</code>.</p>
-      <div class="sized-block">
-        <iframe src="https://www.mylocalfarmmap.com/embed/demo-test" title="Demo test — farm map (fills block)" width="100%" height="100%" loading="lazy" allow="geolocation"></iframe>
-      </div>
-    </section>
-
-    <section>
-      <h2>5. Full screen</h2>
-      <p class="note">The whole screen height, edge to edge.</p>
-    </section>
+      <section>
+        <h2>My Local Farm Map</h2>
+        <p class="count">153 places</p>
+        <p class="note">All of those, plus 81 more: Christmas tree farms, roadside potato stands, honey producers and others.</p>
+        <iframe src="https://www.mylocalfarmmap.com/embed/demo-test" title="All PEI farms on My Local Farm Map" allow="geolocation"></iframe>
+      </section>
+    </div>
   </main>
-  <div class="fullscreen">
-    <iframe src="https://www.mylocalfarmmap.com/embed/demo-test" title="Demo test — farm map (full screen)" width="100%" height="100%" style="border-radius:0" loading="lazy" allow="geolocation"></iframe>
-  </div>
-  <footer style="padding:24px 16px;text-align:center;color:#777;font-size:.875rem">Demo page — not a real organization.</footer>
+
+  <footer>
+    <p>Demo page, not affiliated with the Government of Prince Edward Island. Counts as of December 3, 2026.<br>
+    The directory prints 73 places; one is left out because Google Maps lists it as permanently closed.</p>
+    <p><a href="sizes.html">The map in different sizes</a></p>
+  </footer>
 </body>
 </html>
